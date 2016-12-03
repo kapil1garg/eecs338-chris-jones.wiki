@@ -23,7 +23,7 @@ We were able to access roughly 8000 articles written by Chris Jones throughout h
     Links: http://hopper.library.northwest\[...\]
     
     Full text:   'American Myth' *1/2
-    For a play supposedly concerned with the veracity of a man, there sure is a lot that does not \[...\]
+    For a play supposedly concerned with the veracity of a man, there sure \[...\]
     - - -
     When: Through April 6
     Where: Greenhouse Theater Center Studio
@@ -81,4 +81,4 @@ We were able to access roughly 8000 articles written by Chris Jones throughout h
 
 We saved these articles in groups of roughly 1000 at a time into `txt` files, and wrote a [script to separate the documents](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/data/clean_data.py). We then wrote [another script](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/more_parsing.py) to parse the fields in the separated text documents into python dictionaries, and eventually JSON to upload to Elasticsearch.
 
-
+After extracting the Full Text of each of these articles, we passed them through the [Google NLP API](https://cloud.google.com/natural-language/) for Grammatical/Part-of-Speech annotation, Named Entity Recognition, and Sentiment Analysis. As we also use this API to annotate queries at runtime, we wrote a [lightweight python wrapper](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/google_nlp_api.py) for convenience. After combining these results with the original text and metadata for each article, we [organized our data objects](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/AnnotatedArticleUpload.py) to take advantage of Elasticsearch's nested query capabilities, and uploaded to an Elasticsearch instance running on AWS. See [Elasticsearch](https://github.com/kapil1garg/eecs3380-chris-jones/wiki/Elasticsearch/) for more details.
