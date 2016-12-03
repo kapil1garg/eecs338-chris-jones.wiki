@@ -87,4 +87,7 @@ After extracting the Full Text of each of these articles, we passed them through
 Each of these smaller datasets were [found online publicly](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/data/get_data.py) (at the links listed at the top of this page) or by [using the `WORK OF ART` entity-type](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/data/ElasticEntityExtractor.py) identified by running our article text through the Google NLP API. For simplicity, these are simply stored as `txt` files in the `data` directory of this repository. At larger scale, this would likely not be fast enough, but the data sets are small enough that this is not a bottleneck.
 
 ## Next Steps
-Going forward, we would like to integrate additional data sources to augment our show/theater/people databases and improve our query annotation. We would also like to include Chris' newer articles and perhaps other things he's written, such as his [Twitter feed](https://twitter.com/chrisjonestrib?lang=en).
+Going forward, we would like to integrate additional data sources:
+* Augment our show/theater/people databases to improve our query annotation
+* Chris' newer articles
+* Other things he's written, such as his [Twitter feed](https://twitter.com/chrisjonestrib?lang=en).
