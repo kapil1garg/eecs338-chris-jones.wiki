@@ -1,18 +1,18 @@
-# Overview
+## Overview
 
-# Query Annotation
+## Query Annotation
 
-# Query Router
+## Query Router
 
-# Response Generation
+## Response Generation
 
-## Question Types
+### Question Types
 
-### Favorites
-### Genres
-### Theaters
-### People
-### Shows
-### Locations
-### Sentiment
-### Wildcard/Default
+#### Favorites
+#### Genres
+#### Theaters
+#### People
+#### Shows
+#### Locations
+#### Sentiment
+#### Wildcard/Default
