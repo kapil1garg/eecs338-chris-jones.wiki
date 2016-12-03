@@ -16,14 +16,14 @@ We were able to access roughly 8000 articles written by Chris Jones throughout h
     
     Author: Jones, Chris
     
-    http://turing.library.northwestern.edu/logi\[...\]
+    http://turing.library.northwestern.edu/logi[...]
     
-    Abstract: Weber is an actor for whom I have great respect, but \[...\]
+    Abstract: Weber is an actor for whom I have great respect, but [...]
     
-    Links: http://hopper.library.northwest\[...\]
+    Links: http://hopper.library.northwest[...]
     
     Full text:   'American Myth' *1/2
-    For a play supposedly concerned with the veracity of a man, there sure \[...\]
+    For a play supposedly concerned with the veracity of a man, there sure [...]
     - - -
     When: Through April 6
     Where: Greenhouse Theater Center Studio
@@ -34,7 +34,7 @@ We were able to access roughly 8000 articles written by Chris Jones throughout h
     Twitter @ChrisJonesTrib
     theaterchat.chicagotribune.com
     Credit: By Chris Jones, Tribune critic
-    Illustration Caption: Photo: Cheryl Graeff, from left, Mick Weber and Terry \[...\]
+    Illustration Caption: Photo: Cheryl Graeff, from left, Mick Weber and Terry [...]
     
     Subject: Theater -- American Myth
     
@@ -70,7 +70,7 @@ We were able to access roughly 8000 articles written by Chris Jones throughout h
     
     ProQuest document ID: 1507772623
     
-    Document URL: http://turing.library.northw\[...\]
+    Document URL: http://turing.library.northw[...]
     
     Copyright: (Copyright 2014 by the Chicago Tribune)
     
