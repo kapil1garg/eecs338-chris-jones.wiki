@@ -56,7 +56,19 @@ Google's API also does Named-Entity Extraction -- which can be found in the `ent
 It is worth noting that our original approach was to rely heavily on sentence structure to determine the type of question that the User had provided. We had attempted to use the `dependencyEdge` `label`'s for this task. The idea was that by extracting the Noun-Subject and (Direct/Indirect) Objects, we would be able to eschew most other types of Entity Extraction and have a highly flexible framework for routing queries as it wasn't dependent on the quality of any dictionaries or Entity Extraction libraries. However, we found that while we were able to achieve some success with this approach, it was also quite difficult to add new question types without affecting work that had already been done, and, perhaps most importantly, in many cases it was simply impossible to distinguish between question types without knowing what type of entity a given subject or object actually was. For example, we ended up having separate implementations for Theater and Person queries, so we still needed to identify a person or theater to distinguish between simple queries. Consider the perhaps contrived example "What do you think of the Goodman?" versus "What do you think of John Goodman?". Here, entity extraction is vital.
 
 #### Find Custom Theater-Specific Entities
+Having established the importance of Entity-extraction in this process, we pursued a couple approaches. First, as described above, we tried to use the Google Entity Extraction that we got automatically when tagging the query with the API, but this was only moderately successful. Then, we set out to find additional, external dictionaries of Actors, Directors, Theaters, and Shows, so that we could more effectively identify these entities in the queries. The process of compiling these dictionaries is described in greater detail in [Data Sources and Preprocessing](https://github.com/kapil1garg/eecs338-chris-jones/wiki/Data-Sources-and-Preprocessing).
+
+With these augmented dictionaries in hand, the process for identifying entities in the Query is rather simple: we iterate through each one and do a regular expression search in the query to find matches. If a match is found, then we append it to a list member in the class instance for later use in the query router. As an aside -- this technique is far from the most computationally efficient, however its _fast enough_ as our bottlenecks in performance so far have largely come later in Response Generation.
+
 #### Determine Question Framework
+With all the Nouns, Verbs, and Entities identified and extracted, the final step in query analysis is to determine the _Question Framework_. By this we mean determine the underlying skeleton of the question (with specific Entities removed/replaced) so that we can more effectively route to different query-handler functions. This step help us determine if the user asked a question about an actor more similar to "What was <ACTOR>'s best performance?" or "Is <ACTOR> a good actor?".
+
+We adopted a relatively simple approach for this part as well -- since all of the entities have already been identified and added to class data members by this point, we simply iterate through these lists, find the locations of each of the entities in the original query and replace with the entity type. Using the simple example from above:
+
+* "What do you think of the Goodman?" becomes "What do you think of THEATER"
+* "What do you think of John Goodman?" becomes "What do you think of PERSON"
+
+Once this is done for Shows, Theaters, People, and Genres, we then do the same for any Nouns that have not already been replaced.
 
 ## Query Router
 
