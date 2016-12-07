@@ -109,19 +109,49 @@ We'll discuss the Query-Handling functions and Response Generation in the next s
 
 In this section we will discuss our approaches to the query-handling functions as well as output formatting.
 
-### Question Types
+### Query Handler Techniques
+#### Watson-esque Expected Answer Forumale
+_TODO: Nick_
+#### Simplified Watson-esque Approach (With Elasticsearch)
+_TODO: Nick_
+#### Sentiment Analysis
+_TODO: Kapil_
+
+### Providing Appropriate Context in Responses
+_TODO: Nick_
+
+
+
+### Implementation Notes on Question Types
 
 #### Favorites
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 #### Genres
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 #### Theaters
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 #### People
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 #### Shows
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 #### Locations
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 #### Sentiment
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 #### Wildcard/Default
+_TODO: Link to Code_
+_TODO: 1-3 Sentences describing rationale_
 
 
 ## Next Steps
 * Reincorporate sentence structure (Objects, Subjects, etc.) to make richer query router
 * Expand our datasets to make Entity Matching better, as discussed in Data Sources and Preprocessing
 * Look into alternatives to the FuzzyMatcher step in the Query Router that may be more robust
+* Improve support for Context-Rich User Queries (e.g. improve support when a user includes a date/time/etc.)
