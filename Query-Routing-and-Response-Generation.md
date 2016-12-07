@@ -11,6 +11,24 @@ Before we can determine how to respond to a User's query, we must first determin
 We will discuss each of these in more detail below:
 
 #### Retrieve Google Annotations
+There are three main components of the Google NLP API responses: Grammatical/Part-of-Speech Annotation, Named Entity Extraction, and Sentiment Analysis.
+
+> {
+>   'tokens': [
+>     {'text': {'content': 'What', 'beginOffset': 0}, 'dependencyEdge': {'headTokenIndex': 3, 'label': 'DOBJ'}, 'partOfSpeech': {'case': 'CASE_UNKNOWN', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'MOOD_UNKNOWN', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'SINGULAR', 'person': 'THIRD', 'tag': 'PRON', 'tense': 'TENSE_UNKNOWN', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER_UNKNOWN', 'voice': 'VOICE_UNKNOWN'}, 'lemma': 'What'}, 
+>     {'text': {'content': 'do', 'beginOffset': 5}, 'dependencyEdge': {'headTokenIndex': 3, 'label': 'AUX'}, 'partOfSpeech': {'case': 'CASE_UNKNOWN', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'INDICATIVE', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'NUMBER_UNKNOWN', 'person': 'PERSON_UNKNOWN', 'tag': 'VERB', 'tense': 'PRESENT', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER_UNKNOWN', 'voice': 'VOICE_UNKNOWN'}, 'lemma': 'do'}, 
+>     {'text': {'content': 'yo', 'beginOffset': 8}, 'dependencyEdge': {'headTokenIndex': 3, 'label': 'NSUBJ'}, 'partOfSpeech': {'case': 'NOMINATIVE', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'MOOD_UNKNOWN', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'NUMBER_UNKNOWN', 'person': 'SECOND', 'tag': 'PRON', 'tense': 'TENSE_UNKNOWN', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER_UNKNOWN', 'voice': 'VOICE_UNKNOWN'}, 'lemma': 'yo'}, 
+>     {'text': {'content': 'think', 'beginOffset': 12}, 'dependencyEdge': {'headTokenIndex': 3, 'label': 'ROOT'}, 'partOfSpeech': {'case': 'CASE_UNKNOWN', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'MOOD_UNKNOWN', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'NUMBER_UNKNOWN', 'person': 'PERSON_UNKNOWN', 'tag': 'VERB', 'tense': 'TENSE_UNKNOWN', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER_UNKNOWN', 'voice': 'VOICE_UNKNOWN'}, 'lemma': 'think'}, 
+>     {'text': {'content': 'of', 'beginOffset': 18}, 'dependencyEdge': {'headTokenIndex': 3, 'label': 'PREP'}, 'partOfSpeech': {'case': 'CASE_UNKNOWN', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'MOOD_UNKNOWN', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'NUMBER_UNKNOWN', 'person': 'PERSON_UNKNOWN', 'tag': 'ADP', 'tense': 'TENSE_UNKNOWN', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER_UNKNOWN', 'voice': 'VOICE_UNKNOWN'}, 'lemma': 'of'}, 
+>     {'text': {'content': 'Amy', 'beginOffset': 21}, 'dependencyEdge': {'headTokenIndex': 6, 'label': 'NN'}, 'partOfSpeech': {'case': 'CASE_UNKNOWN', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'MOOD_UNKNOWN', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'SINGULAR', 'person': 'PERSON_UNKNOWN', 'tag': 'NOUN', 'tense': 'TENSE_UNKNOWN', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER', 'voice': 'VOICE_UNKNOWN'}, 'lemma': 'Amy'}, 
+>     {'text': {'content': 'Poehler', 'beginOffset': 25}, 'dependencyEdge': {'headTokenIndex': 4, 'label': 'POBJ'}, 'partOfSpeech': {'case': 'CASE_UNKNOWN', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'MOOD_UNKNOWN', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'SINGULAR', 'person': 'PERSON_UNKNOWN', 'tag': 'NOUN', 'tense': 'TENSE_UNKNOWN', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER', 'voice': 'VOICE_UNKNOWN'}, 'lemma': 'Poehler'}, 
+>     {'text': {'content': '?', 'beginOffset': 32}, 'dependencyEdge': {'headTokenIndex': 3, 'label': 'P'}, 'partOfSpeech': {'case': 'CASE_UNKNOWN', 'reciprocity': 'RECIPROCITY_UNKNOWN', 'mood': 'MOOD_UNKNOWN', 'form': 'FORM_UNKNOWN', 'gender': 'GENDER_UNKNOWN', 'number': 'NUMBER_UNKNOWN', 'person': 'PERSON_UNKNOWN', 'tag': 'PUNCT', 'tense': 'TENSE_UNKNOWN', 'aspect': 'ASPECT_UNKNOWN', 'proper': 'PROPER_UNKNOWN', 'voice': 'VOICE_UNKNOWN'}, 'lemma': '?'}
+>   ], 
+>   'entities': [{'salience': 1, 'mentions': [{'text': {'content': 'Amy Poehler', 'beginOffset': 21}, 'type': 'PROPER'}], 'type': 'PERSON', 'name': 'Amy Poehler', 'metadata': {'mid': '/m/03q45x', 'wikipedia_url': 'http://en.wikipedia.org/wiki/Amy_Poehler'}}], 
+>   'documentSentiment': {'polarity': -1, 'magnitude': 0.4, 'score': -0.4}, 
+>   'language': 'en', 
+>   'sentences': [{'text': {'content': 'What do you think of Amy Poehler?', 'beginOffset': 0}, 'sentiment': {'polarity': -1, 'magnitude': 0.4, 'score': -0.4}}]
+> }
 #### Find Custom Theater-Specific Entities
 #### Determine Question Framework
 
