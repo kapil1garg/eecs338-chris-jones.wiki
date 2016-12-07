@@ -162,12 +162,17 @@ _TODO: 1-3 Sentences describing rationale_
 
 _TODO: 1-3 Sentences describing when it works well and when it fails_
 
-#### Shows
-_TODO: Link to Code_
+#### [Shows](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/show_query.py)
+We support two types of show queries: 
 
-_TODO: 1-3 Sentences describing rationale_
+1. What did you think of *show*?
 
-_TODO: 1-3 Sentences describing when it works well and when it fails_
+2. What did you think of *performer* in *show*? 
+
+With the first, we find all documents containing the *show* in `Full Text:`, pick the one with the highest sentiment, and return a sentence that contains *show* in it. For the second, we find all documents that contain *show* in `Full Text:` and 
+*performer* in a sentence. The sentence containing the *performer* is returned.
+
+The approach for (1) is a bit more naïve than what sentiment queries do and the sentiment queries can typically answer this question better. For (2), however, we usually have good performance since the documents are filtered down by two parameters. This usually means that we get only his reviews where he talks specifically about the performers and their performances. 
 
 #### Locations
 _TODO: Link to Code_
