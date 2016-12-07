@@ -78,17 +78,29 @@ After the User Query is annotated, we need to actually route to the correct quer
 After several iterations, we landed on a simple, modular implementation that emphasises extensibility. As there are a lot of moving parts in this project, we needed a query router that would easily support adding new question types (without interfering with existing ones). The process is:
 
 1. Accept and Annotate User Query (see above)
+
 2. Determine the User Query Question Group
+
   a. Check the special cases (e.g. Favorites, Sentiment)
+
   b. Check `AnnotatedQuery` for Genre matches
+
   c. Check `AnnotatedQuery` for Theater matches
+
   d. Check `AnnotatedQuery` for People matches
+
   e. Check `AnnotatedQuery` for Show matches
+
   f. Check `AnnotatedQuery` for Location matches
+
 3. Determine the closest sub-type for the question
+
   a. Get the question framework (see above)
+
   b. Compare against sub-type frameworks within the most appropriate question group using Fuzzy Matching
+
   c. Call handler by using a Python Dictionary as a switch statement where the keys are the question frameworks and the values are the handler functions
+
 4. If nothing has matched so far, fall back to a default query-handling function
 
 ## Response Generation
