@@ -97,13 +97,17 @@ After several iterations, we landed on a simple, modular implementation that emp
 
   a. Get the question framework (see above)
 
-  b. Compare against sub-type frameworks within the most appropriate question group using Fuzzy Matching
+  b. Compare against sub-type frameworks within the most appropriate question group using Fuzzy Matching and select closest framework
 
   c. Call handler by using a Python Dictionary as a switch statement where the keys are the question frameworks and the values are the handler functions
 
 4. If nothing has matched so far, fall back to a default query-handling function
 
+We'll discuss the Query-Handling functions and Response Generation in the next section.
+
 ## Response Generation
+
+
 
 ### Question Types
 
