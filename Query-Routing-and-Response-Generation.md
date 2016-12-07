@@ -182,9 +182,7 @@ _TODO: 1-3 Sentences describing rationale_
 _TODO: 1-3 Sentences describing when it works well and when it fails_
 
 #### [Sentiment](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/es_sentiment_selection.py)
-_TODO: 1-3 Sentences describing rationale_
-
-_TODO: 1-3 Sentences describing when it works well and when it fails_
+*See [Sentiment Analysis](https://github.com/kapil1garg/eecs338-chris-jones/wiki/Query-Routing-and-Response-Generation#sentiment-analysis) above*
 
 #### Wildcard/Default
 _TODO: Link to Code_
