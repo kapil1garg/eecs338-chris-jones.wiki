@@ -126,28 +126,60 @@ _TODO: Nick_
 
 #### Favorites
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 #### Genres
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 #### Theaters
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 #### People
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 #### Shows
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 #### Locations
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 #### Sentiment
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 #### Wildcard/Default
 _TODO: Link to Code_
+
 _TODO: 1-3 Sentences describing rationale_
+
+_TODO: 1-3 Sentences describing when it works well and when it fails_
+
 
 
 ## Next Steps
@@ -155,3 +187,4 @@ _TODO: 1-3 Sentences describing rationale_
 * Expand our datasets to make Entity Matching better, as discussed in Data Sources and Preprocessing
 * Look into alternatives to the FuzzyMatcher step in the Query Router that may be more robust
 * Improve support for Context-Rich User Queries (e.g. improve support when a user includes a date/time/etc.)
+* Integrated automated term-expansion to expand our handler-function dictionaries
