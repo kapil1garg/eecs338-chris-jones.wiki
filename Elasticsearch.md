@@ -127,4 +127,7 @@ payload = {
 }
 response = json.loads(elastic.search(elastic.ES_URL, '/flattened-articles/_search', payload))
 ```
-Note that due to nesting, the found data points will be contained in the `inner_hits` attribute in the parsed JSON. 
+Note that due to nesting, the found data points will be contained in the `inner_hits` attribute in the parsed JSON. For more examples of queries, please look through the files on our repository. 
+
+# Next Steps
+Elasticsearch is highly customizable and extendible when adding additional parameters to the queries. Further would involve leveraging these additional features for greater search accuracy. Additionally, we would explore the use of [plugins](https://www.elastic.co/guide/en/elasticsearch/plugins/5.0/index.html) that could allow us to write REST endpoints which handled queries not possible by the Elasticsearch Query DSL. With this, we could also move all query processing to the backend, improving performance. 
