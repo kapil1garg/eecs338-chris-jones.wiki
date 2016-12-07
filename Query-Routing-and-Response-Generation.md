@@ -107,7 +107,7 @@ We'll discuss the Query-Handling functions and Response Generation in the next s
 
 ## Response Generation
 
-
+In this section we will discuss our approaches to the query-handling functions as well as output formatting.
 
 ### Question Types
 
@@ -119,3 +119,9 @@ We'll discuss the Query-Handling functions and Response Generation in the next s
 #### Locations
 #### Sentiment
 #### Wildcard/Default
+
+
+## Next Steps
+* Reincorporate sentence structure (Objects, Subjects, etc.) to make richer query router
+* Expand our datasets to make Entity Matching better, as discussed in Data Sources and Preprocessing
+* Look into alternatives to the FuzzyMatcher step in the Query Router that may be more robust
