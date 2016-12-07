@@ -115,7 +115,14 @@ _TODO: Nick_
 #### Simplified Watson-esque Approach (With Elasticsearch)
 _TODO: Nick_
 #### Sentiment Analysis
-_TODO: Kapil_
+Sentiment Analysis queries are those where a user asks, "Do you feel *x* about *y*?", where *x* is a feeling (like/dislike/love/hate) and *y* is a theater, actor, director, etc. Given that Chris often reviews multiple shows of the same play and that he references plays in reviews unrelated to the play, we must take care in selecting what sentiment value is correct. Thus, we first take a subset of the relevant documents related to the query and compute the average sentiment for them. This gives us a metric for what Chris "feels" about the query. To then retrieve a sentence that sums up his feeling, we use subjectivity as a metric at the sentence level, with the rationale being that the more subjective a sentence is, the more of his feelings are captured by it. 
+
+The approach, in greater detail, is as follows:
+1. Find all relevant documents related to the query (using the `Full text:` field) and retrieve their relevance scores (greater than 0). From these, compute the median relevance and retrieve all documents with a relevance score greater than or equal to that value (let's call this the *relevant document set*).  
+2. Using the second set of documents, compute the average sentiment of the documents. Then, using Euclidean Distance, find the document closest in sentiment to this value in the *relevant document set* (let's call this the *target document*).
+3. For each sentence in the *target document*, compute the sentence subjectivity. Subjectivity is computed using a Naïve Bayes bag-of-words model trained on a dataset of 5,000 examples each of subjective and objective sentences from the [NLTK](http://www.nltk.org/howto/sentiment.html). We then take the sentence with the maximum subjectivity and return it. 
+
+This approach generally works well for shows and people, and lesser so for theaters. We believe this happens due to the greater impact of the show on the sentiment of a piece rather than the theater group itself. The performance is very much dependent on the number of articles related to the query, and the article style. For example, a query where the relevant documents is limited and the most relevant document is an announcement-like piece rather than a review, our approach cannot accurately determine Chris' feelings towards the query. 
 
 ### Providing Appropriate Context in Responses
 _TODO: Nick_
@@ -166,9 +173,7 @@ _TODO: 1-3 Sentences describing rationale_
 
 _TODO: 1-3 Sentences describing when it works well and when it fails_
 
-#### Sentiment
-_TODO: Link to Code_
-
+#### [Sentiment](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/es_sentiment_selection.py)
 _TODO: 1-3 Sentences describing rationale_
 
 _TODO: 1-3 Sentences describing when it works well and when it fails_
