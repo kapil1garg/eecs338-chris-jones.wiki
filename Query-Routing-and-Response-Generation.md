@@ -192,7 +192,7 @@ Right now, we cover these questions types:
 * 'what is your favorite theater',
 * 'what is your favorite theatre'
                     
-Notice that this same query is able to cover shows
+Notice that this same query is able to cover shows, theaters, and people. This is becuase we pass through the NOUN (in this case actor, director, show, etc.) to the query in the `must` clause to make sure that the matches are relevant, and the score them by the presence of the words in the dictionary mentioned above.
 
 #### [Theaters](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/theater_query.py)
 
