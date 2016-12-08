@@ -151,8 +151,21 @@ The approach, in greater detail, is as follows:
 This approach generally works well for shows and people, and lesser so for theaters. We believe this happens due to the greater impact of the show on the sentiment of a piece rather than the theater group itself. The performance is very much dependent on the number of articles related to the query, and the article style. For example, a query where the relevant documents is limited and the most relevant document is an announcement-like piece rather than a review, our approach cannot accurately determine Chris' feelings towards the query. 
 
 ### Providing Appropriate Context in Responses
-_TODO: Nick_
+If there was one primary challenge in this project it would likely have been the issue of context. Context is hugely important in determining what kind of question the User is asking; context is important in determining what to search for and which responses to select; and, finally, context is paramount when returning the resopnse to the User. This section focuses on the response formatting part of this issue.
 
+Since this project takes the Information-retrieval approach, each of our responses are a string of text extracted from a corpus of documents written and published by Chris Jones over the last 30 years. When we are returning that information back to the user, we want to make sure that we give enough context about where the text came from that it makes sense to the user, but not so much context that its overwhelming or distracting to the user. 
+
+Our first prototype version did entire document retrieval. However, this often led to more than 5 or 6 paragraphs getting returned to the user, which is not appropriate for this application. The next version returned single sentences. The rationale here was that this would be more consistent with the chatbot-style interaction that we're used to seeing, and would be rapidly digestible by a User. However, we often found many short sentences getting returned that were great matches to our queries, but didn't actually contain all the information we wanted -- it was frequently spread across two or three sentences. So, we started to add more contextual information back in to aid the user in their interpretation.
+
+Our final version returned the full paragraph that contained the best-matching sentence, with that sentence indicated in bold, as well as the title of the source article, so that a user could quickly determine the subject of the article (or even look up the full text and read more if they were interested).
+
+For example:
+
+"What is the best show you have ever seen?"
+
+> **I've seen pretty much ever show Cirque has ever produced.** And Daniele Finzi Pasca's superb "Corteo," the latest touring show, which has landed in Chicago this summer, is one of the very best of the tent shows. It might ery well be the best, although form any people, the first Cirque show they see is the one for which they feel the most ongoing affection. Still, even for jaded Cirque veterans, there's something special about this show.
+> 
+> _From: Joy and awe 'Corteo' an exuberant, infectious masterpiece_
 
 
 ### Implementation Notes on Question Types
@@ -222,3 +235,5 @@ _TODO: 1-3 Sentences describing when it works well and when it fails_
 * Look into alternatives to the FuzzyMatcher step in the Query Router that may be more robust
 * Improve support for Context-Rich User Queries (e.g. improve support when a user includes a date/time/etc.)
 * Integrated automated term-expansion to expand our handler-function dictionaries
+* Expand response formatting to include components from multiple documents
+  * e.g. in response to a query "what do you think of <ACTOR>?" we might find one paragraph where Chris liked the actor, another where he didn't, and then stitch them together to give a richer answer
