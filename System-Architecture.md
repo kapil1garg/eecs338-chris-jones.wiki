@@ -1,5 +1,3 @@
-## Overview
-
 ## Architecture Diagram
 Below is a diagram of the current system architecture:
 ![Architecture Diagram](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/documentation/imgs/338-archdiagram.png)
