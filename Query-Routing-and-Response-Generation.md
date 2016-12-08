@@ -191,8 +191,7 @@ _TODO: 1-3 Sentences describing rationale_
 
 _TODO: 1-3 Sentences describing when it works well and when it fails_
 
-#### People
-_TODO: Link to Code_
+#### [People](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L111)
 
 _TODO: 1-3 Sentences describing rationale_
 
@@ -210,10 +209,15 @@ With the first, we find all documents containing the *show* in `Full Text:`, pic
 
 The approach for (1) is a bit more naïve than what sentiment queries do and the sentiment queries can typically answer this question better. For (2), however, we usually have good performance since the documents are filtered down by two parameters. This usually means that we get only his reviews where he talks specifically about the performers and their performances. 
 
-#### Locations
-_TODO: Link to Code_
+#### [Locations](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L268)
 
-_TODO: 1-3 Sentences describing rationale_
+At the time of writing, we only support two types of Location queries (and use the default query for the rest). These two are:
+
+* What embodies the essence of Chicago Theater?
+
+* How is Chicago different from New York?
+
+We identified early on that there are certain types of questions -- those that involve more critical thought or comparison -- that are difficult to capture with sentiment analysis or adjective matching. After discussing this in one of early demos we were given the suggestion that we collect good or otherwise reasonable responses for these kinds of questions as we come accross them in the dataset and add them to special-case handlers. So, as a way of demonstrating the router's flexibility to handle this approach, we found and saved specific responses for these two questions and defer to another query-handler (default, in this case) for other Locations that don't fit one of these two types.
 
 _TODO: 1-3 Sentences describing when it works well and when it fails_
 
@@ -221,12 +225,10 @@ _TODO: 1-3 Sentences describing when it works well and when it fails_
 *See [Sentiment Analysis](https://github.com/kapil1garg/eecs338-chris-jones/wiki/Query-Routing-and-Response-Generation#sentiment-analysis) above.*
 
 #### [Wildcard/Default](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L9)
-_TODO: Link to Code_
 
-_TODO: 1-3 Sentences describing rationale_
+This is a catchall type of query that we use for either factoid questions, or when the query router doesn't find a good match. This is actually a very simple implementation. We use the `query\_string` clause to rank documents based on the entire user query (using the default tf-idf scoring), and then we extract the sentence from the highest ranking document that matches the Noun in the User Query. We then pass this through the response formatter and return to the user.
 
-_TODO: 1-3 Sentences describing when it works well and when it fails_
-
+This approach works surprisingly well in some cases, and usually doesn't fail too badly. By this we mean that while the Sentiment Analysis queries often result in either great responses or essentially junk, this default or fallback query almost always returns a match (as long as the query is within the Theater or entertainment domain), it just may not be a specific as one of the other types of queries described above.
 
 
 ## Next Steps
