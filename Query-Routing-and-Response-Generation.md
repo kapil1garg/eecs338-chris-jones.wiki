@@ -111,11 +111,24 @@ In this section we will discuss our approaches to the query-handling functions a
 
 ### Query Handler Techniques
 #### Watson-esque Expected Answer Forumale
-_TODO: Nick_
+The first approach that we took to generating responses is inspired by an approach many know from IBM Watson. The general idea is to enumerate a series of _answer formulae_ that are sentences or sentence fragments that are similar to the type of response you would expect to receive after asking a question. Then, to do a search through the text corpus for sentences that match (or are otherwise close) to one or more of these formulae, and return the best matches. Consider this simple example:
+
+*Question:* "Do you like pizza?"
+*Answer Formulae*:
+* "I like Second City"
+* "I hate Second City"
+* "Second City is my favorite comedy theater"
+
+If we received the question "Do you like Second City?" from the user, we would then iterate through our list of answer formulae and search in the text corpus to find the best match to "I like Second City", "I hate Second City", or "Second City is my favorite comedy theater". We ran into a couple limitations with this approach given our scope and time restrictions. First, while we were never going to reach an exhaustive set of answer formulae for any question type, we still found reaching a _critical mass_ (so to speak) a slow and manual process. This became difficult to apply to a large number of question types and expand quickly. Secondly, we found that Chris Jones' writing style often interfered with this approach. Consider the possible answer from one of Chris Jones' articles about Second City
+
+> For the last 18 months or so, the Second City mainstage has been in a Cubs-like slump, while the second-tier e.t.c. space (which had the benefit of performers like Keegan-Michael Key) was doing some of the long-established troupe's best work in years.
+
+Here, his answer doesn't fit any one of our formulae and thus wouldn't be caught. However, it is exactly the kind of response that we would love to catch -- a sentence full of opinion that uses Chris' characteristic voice and simultaneously identifies weaknesses and heaps praise when he considers it due.
+
 #### Simplified Watson-esque Approach (With Elasticsearch)
 _TODO: Nick_
 #### Sentiment Analysis
-Sentiment Analysis queries are those where a user asks, "Do you feel *x* about *y*?", where *x* is a feeling (like/dislike/love/hate) and *y* is a theater, actor, director, etc. Given that Chris often reviews multiple shows of the same play and that he references plays in reviews unrelated to the play, we must take care in selecting what sentiment value is correct. Thus, we first take a subset of the relevant documents related to the query and compute the average sentiment for them. This gives us a metric for what Chris "feels" about the query. To then retrieve a sentence that sums up his feeling, we use subjectivity as a metric at the sentence level, with the rationale being that the more subjective a sentence is, the more of his feelings are captured by it. 
+Sentiment Analysis queries are those where a user asks, "Do you *x* about *y*?", where *x* is a feeling (like/dislike/love/hate) and *y* is a theater, actor, director, etc. Given that Chris often reviews multiple shows of the same play and that he references plays in reviews unrelated to the play, we must take care in selecting what sentiment value is correct. Thus, we first take a subset of the relevant documents related to the query and compute the average sentiment for them. This gives us a metric for what Chris "feels" about the query. To then retrieve a sentence that sums up his feeling, we use subjectivity as a metric at the sentence level, with the rationale being that the more subjective a sentence is, the more of his feelings are captured by it. 
 
 The approach, in greater detail, is as follows:
 
