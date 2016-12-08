@@ -254,4 +254,5 @@ This approach works surprisingly well in some cases, and usually doesn't fail to
 4. Improve support for Context-Rich User Queries (e.g. improve support when a user includes a date/time/etc.)
 5. Integrated automated term-expansion to expand our handler-function dictionaries
 6. Expand response formatting to include components from multiple documents
+
   a. e.g. in response to a query "what do you think of ACTOR?" we might find one paragraph where Chris liked the actor, another where he didn't, and then stitch them together to give a richer answer
