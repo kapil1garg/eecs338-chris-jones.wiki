@@ -73,7 +73,7 @@ Once this is done for Shows, Theaters, People, and Genres, we then do the same f
 ## Query Router
 
 
-After the User Query is annotated, we need to actually route to the correct query-handler function. This is implemented in the [ChrisJones Class](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/chrisjones.py#L32) (in the respond() method).
+After the User Query is annotated, we need to actually route to the correct query-handler function. This is implemented in the [ChrisJones Class](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/chrisjones.py#L32) (in the `respond()` method).
 
 After several iterations, we landed on a simple, modular implementation that emphasises extensibility. As there are a lot of moving parts in this project, we needed a query router that would easily support adding new question types (without interfering with existing ones). The process is:
 
