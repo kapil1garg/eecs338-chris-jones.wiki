@@ -206,9 +206,15 @@ The primary approach of these queries is to find relevant documents using the wh
 
 #### [People](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L111)
 
-_TODO: 1-3 Sentences describing rationale_
+We support three types of People queries:
 
-_TODO: 1-3 Sentences describing when it works well and when it fails_
+1. What was PERSON's best performance
+
+2. Do you think PERSON is a good NOUN
+
+3. What do you think of PERSON
+
+All three of these are implemented using the _Watson-esque_ technique described above. Each has small variations such as including an additional Noun in (2) or varying dictionaries. We also found that using the Sentiment Analysis handler for (3) to be very effective, and use that handler instead when the question is asked as "do you like/love/dislike/etc. PERSON?".
 
 #### [Shows](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/show_query.py)
 We support two types of show queries: 
