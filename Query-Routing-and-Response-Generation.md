@@ -177,28 +177,32 @@ We implement the 'favorites' query-handler using the Watson-esque approach descr
 
 Right now, we cover these questions types:
 
-* 'do you have a favorite actor',
-* 'do you have a favorite director',
-* 'do you have a favorite actress',
-* 'do you have a favorite playwright',
-* 'do you have a favorite show',
-* 'do you have a favorite theater',
-* 'do you have a favorite theatre',
-* 'who is your favorite actor',
-* 'who is your favorite director',
-* 'who is your favorite actress',
-* 'who is your favorite playwright',
-* 'what is your favorite show',
-* 'what is your favorite theater',
+* 'do you have a favorite actor'
+* 'do you have a favorite director'
+* 'do you have a favorite actress'
+* 'do you have a favorite playwright'
+* 'do you have a favorite show'
+* 'do you have a favorite theater'
+* 'do you have a favorite theatre'
+* 'who is your favorite actor'
+* 'who is your favorite director'
+* 'who is your favorite actress'
+* 'who is your favorite playwright'
+* 'what is your favorite show'
+* 'what is your favorite theater'
 * 'what is your favorite theatre'
                     
 Notice that this same query is able to cover shows, theaters, and people. This is becuase we pass through the NOUN (in this case actor, director, show, etc.) to the query in the `must` clause to make sure that the matches are relevant, and the score them by the presence of the words in the dictionary mentioned above.
 
 #### [Theaters](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/theater_query.py)
 
-_TODO: 1-3 Sentences describing rationale_
+We support three primary types of Theater Queries:
 
-_TODO: 1-3 Sentences describing when it works well and when it fails_
+* What was your favorite show at THEATER?
+* How has THEATER changed over time?
+* I want to go to THEATER, do you think it is good?
+
+The primary approach of these queries is to find relevant documents using the whole User Query (using the tf-idf approach) and then filter the results by searching for the sentence(s) where the Theater name is contained (or which contain strings like "at THEATER"). Going forward, we think that these types of queries will benefit the most from richer context-handling (see Next Steps #4)
 
 #### [People](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L111)
 
@@ -244,10 +248,10 @@ This approach works surprisingly well in some cases, and usually doesn't fail to
 
 
 ## Next Steps
-* Reincorporate sentence structure (Objects, Subjects, etc.) to make richer query router
-* Expand our datasets to make Entity Matching better, as discussed in Data Sources and Preprocessing
-* Look into alternatives to the FuzzyMatcher step in the Query Router that may be more robust
-* Improve support for Context-Rich User Queries (e.g. improve support when a user includes a date/time/etc.)
-* Integrated automated term-expansion to expand our handler-function dictionaries
-* Expand response formatting to include components from multiple documents
-  * e.g. in response to a query "what do you think of ACTOR?" we might find one paragraph where Chris liked the actor, another where he didn't, and then stitch them together to give a richer answer
+1. Reincorporate sentence structure (Objects, Subjects, etc.) to make richer query router
+2. Expand our datasets to make Entity Matching better, as discussed in Data Sources and Preprocessing
+3. Look into alternatives to the FuzzyMatcher step in the Query Router that may be more robust
+4. Improve support for Context-Rich User Queries (e.g. improve support when a user includes a date/time/etc.)
+5. Integrated automated term-expansion to expand our handler-function dictionaries
+6. Expand response formatting to include components from multiple documents
+  a. e.g. in response to a query "what do you think of ACTOR?" we might find one paragraph where Chris liked the actor, another where he didn't, and then stitch them together to give a richer answer
