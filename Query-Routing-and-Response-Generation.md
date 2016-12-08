@@ -110,7 +110,7 @@ We'll discuss the Query-Handling functions and Response Generation in the next s
 In this section we will discuss our approaches to the query-handling functions as well as output formatting.
 
 ### Query Handler Techniques
-#### Watson-esque Expected Answer Forumale
+#### Watson-esque Expected Answer Formulae
 The first approach that we took to generating responses is inspired by an approach many know from IBM Watson. The general idea is to enumerate a series of _answer formulae_ that are sentences or sentence fragments that are similar to the type of response you would expect to receive after asking a question. Then, to do a search through the text corpus for sentences that match (or are otherwise close) to one or more of these formulae, and return the best matches. Consider this simple example:
 
 *Question:* "Do you like Second City?"
