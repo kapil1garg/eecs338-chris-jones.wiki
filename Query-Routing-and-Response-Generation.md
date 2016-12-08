@@ -61,7 +61,7 @@ Having established the importance of Entity-extraction in this process, we pursu
 With these augmented dictionaries in hand, the process for identifying entities in the Query is rather simple: we iterate through each one and do a regular expression search in the query to find matches. If a match is found, then we append it to a list member in the class instance for later use in the query router. As an aside -- this technique is far from the most computationally efficient, however its _fast enough_ as our bottlenecks in performance so far have largely come later in Response Generation.
 
 #### Determine Question Framework
-With all the Nouns, Verbs, and Entities identified and extracted, the final step in query analysis is to determine the _Question Framework_. By this we mean determine the underlying skeleton of the question (with specific Entities removed/replaced) so that we can more effectively route to different query-handler functions. This step help us determine if the user asked a question about an actor more similar to "What was <ACTOR>'s best performance?" or "Is <ACTOR> a good actor?".
+With all the Nouns, Verbs, and Entities identified and extracted, the final step in query analysis is to determine the _Question Framework_. By this we mean determine the underlying skeleton of the question (with specific Entities removed/replaced) so that we can more effectively route to different query-handler functions. This step help us determine if the user asked a question about an actor more similar to "What was ACTOR's best performance?" or "Is ACTOR a good actor?".
 
 We adopted a relatively simple approach for this part as well -- since all of the entities have already been identified and added to class data members by this point, we simply iterate through these lists, find the locations of each of the entities in the original query and replace with the entity type. Using the simple example from above:
 
@@ -220,7 +220,7 @@ _TODO: 1-3 Sentences describing when it works well and when it fails_
 #### [Sentiment](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/es_sentiment_selection.py)
 *See [Sentiment Analysis](https://github.com/kapil1garg/eecs338-chris-jones/wiki/Query-Routing-and-Response-Generation#sentiment-analysis) above.*
 
-#### Wildcard/Default
+#### [Wildcard/Default](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L9)
 _TODO: Link to Code_
 
 _TODO: 1-3 Sentences describing rationale_
@@ -236,4 +236,4 @@ _TODO: 1-3 Sentences describing when it works well and when it fails_
 * Improve support for Context-Rich User Queries (e.g. improve support when a user includes a date/time/etc.)
 * Integrated automated term-expansion to expand our handler-function dictionaries
 * Expand response formatting to include components from multiple documents
-  * e.g. in response to a query "what do you think of <ACTOR>?" we might find one paragraph where Chris liked the actor, another where he didn't, and then stitch them together to give a richer answer
+  * e.g. in response to a query "what do you think of ACTOR?" we might find one paragraph where Chris liked the actor, another where he didn't, and then stitch them together to give a richer answer
