@@ -169,23 +169,32 @@ For example:
 
 
 ### Implementation Notes on Question Types
+All of these query-handlers were implemented with flexibility in mind. Each one will pass the identified person, show, genre, noun, etc. from the `AnnotatedQuery` object through into the query to ensure that the matches are specific to that User Question without requiring that we manually write sub-cases for hundreds or thousands of variations.
 
-#### Favorites
-_TODO: Link to Code_
+#### [Favorites](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L234)
 
-_TODO: 1-3 Sentences describing rationale_
+We implement the 'favorites' query-handler using the Watson-esque approach described above. Here, we started with the seed dictionary "favorite" and "best", and then augmented it with several terms we found through reading relevant articles in the corpus. We added terms like "outstanding", "killer", and "greatest" which we found directly in his writing. Then, we augmented this dictionary with synonyms to help find richer matches.
 
-_TODO: 1-3 Sentences describing when it works well and when it fails_
+Right now, we cover these questions types:
 
-#### Genres
-_TODO: Link to Code_
+* 'do you have a favorite actor',
+* 'do you have a favorite director',
+* 'do you have a favorite actress',
+* 'do you have a favorite playwright',
+* 'do you have a favorite show',
+* 'do you have a favorite theater',
+* 'do you have a favorite theatre',
+* 'who is your favorite actor',
+* 'who is your favorite director',
+* 'who is your favorite actress',
+* 'who is your favorite playwright',
+* 'what is your favorite show',
+* 'what is your favorite theater',
+* 'what is your favorite theatre'
+                    
+Notice that this same query is able to cover shows
 
-_TODO: 1-3 Sentences describing rationale_
-
-_TODO: 1-3 Sentences describing when it works well and when it fails_
-
-#### Theaters
-_TODO: Link to Code_
+#### [Theaters](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/theater_query.py)
 
 _TODO: 1-3 Sentences describing rationale_
 
@@ -219,14 +228,17 @@ At the time of writing, we only support two types of Location queries (and use t
 
 We identified early on that there are certain types of questions -- those that involve more critical thought or comparison -- that are difficult to capture with sentiment analysis or adjective matching. After discussing this in one of early demos we were given the suggestion that we collect good or otherwise reasonable responses for these kinds of questions as we come accross them in the dataset and add them to special-case handlers. So, as a way of demonstrating the router's flexibility to handle this approach, we found and saved specific responses for these two questions and defer to another query-handler (default, in this case) for other Locations that don't fit one of these two types.
 
-_TODO: 1-3 Sentences describing when it works well and when it fails_
 
 #### [Sentiment](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/es_sentiment_selection.py)
 *See [Sentiment Analysis](https://github.com/kapil1garg/eecs338-chris-jones/wiki/Query-Routing-and-Response-Generation#sentiment-analysis) above.*
 
+#### [Genres](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/chrisjones.py#L78)
+
+Since questions about Genres tend to be naturally suited to aggregation -- since there are a lot of shows over many years that fit into that same genre -- we used a combination of techniques for genres. We try to catch all of the User Questions about liking/hating/etc. genres and handling those with the Sentiment Analysis handler. For the other types, we actually found that the default query tended to yield good results.
+
 #### [Wildcard/Default](https://github.com/kapil1garg/eecs338-chris-jones/blob/master/default_query.py#L9)
 
-This is a catchall type of query that we use for either factoid questions, or when the query router doesn't find a good match. This is actually a very simple implementation. We use the `query\_string` clause to rank documents based on the entire user query (using the default tf-idf scoring), and then we extract the sentence from the highest ranking document that matches the Noun in the User Query. We then pass this through the response formatter and return to the user.
+This is a catchall type of query that we use for either factoid questions, or when the query router doesn't find a good match. This is actually a very simple implementation. We use the `query_string` clause to rank documents based on the entire user query (using the default tf-idf scoring), and then we extract the sentence from the highest ranking document that matches the Noun in the User Query. We then pass this through the response formatter and return to the user.
 
 This approach works surprisingly well in some cases, and usually doesn't fail too badly. By this we mean that while the Sentiment Analysis queries often result in either great responses or essentially junk, this default or fallback query almost always returns a match (as long as the query is within the Theater or entertainment domain), it just may not be a specific as one of the other types of queries described above.
 
